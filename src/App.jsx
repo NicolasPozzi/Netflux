@@ -8,6 +8,7 @@ import './App.css';
 
 function App() {
   const [selectedMovie, setSelectedMovie] = useState(null);
+  const [darkMode, setDarkMode] = useState(true);
 
   const handleInfoClick = (movie) => {
     setSelectedMovie(movie);
@@ -17,9 +18,13 @@ function App() {
     setSelectedMovie(null);
   };
 
+  const toggleTheme = () => {
+    setDarkMode(!darkMode);
+  };
+
   return (
-    <div className="app">
-      <Navbar />
+    <div className={`app ${darkMode ? 'dark' : 'light'}`}>
+      <Navbar darkMode={darkMode} toggleTheme={toggleTheme} />
       <Hero onInfoClick={handleInfoClick} />
       <div className="main-content">
         <MovieRow
