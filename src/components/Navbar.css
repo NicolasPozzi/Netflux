@@ -63,6 +63,23 @@
   color: var(--text-secondary);
 }
 
+.theme-toggle {
+  background: transparent;
+  color: var(--text-color);
+  font-size: 1.2rem;
+  padding: 0.5rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.theme-toggle:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #f5c518;
+}
+
 .profile {
   display: flex;
   align-items: center;

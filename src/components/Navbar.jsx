@@ -1,8 +1,8 @@
 import { useState, useEffect } from 'react';
-import { FaSearch, FaBell, FaCaretDown } from 'react-icons/fa';
+import { FaSearch, FaBell, FaCaretDown, FaSun, FaMoon } from 'react-icons/fa';
 import './Navbar.css';
 
-function Navbar() {
+function Navbar({ darkMode, toggleTheme }) {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -27,6 +27,9 @@ function Navbar() {
         </ul>
       </div>
       <div className="navbar-right">
+        <button className="theme-toggle" onClick={toggleTheme}>
+          {darkMode ? <FaSun /> : <FaMoon />}
+        </button>
         <FaSearch className="nav-icon" />
         <FaBell className="nav-icon" />
         <div className="profile">
